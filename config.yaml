@@ -1,0 +1,35 @@
+name: WLED Sound Reactive
+version: "1.0.1"
+slug: wled_sound_reactive
+description: Syncs Music Assistant audio to WLED via UDP using Squeezelite emulation
+url: "https://your-repo.com"
+arch:
+  - aarch64
+  - amd64
+  - armhf
+  - armv7
+  - i386
+startup: application
+boot: auto
+hassio_api: true
+homeassistant_api: true
+map:
+  - config:rw
+options:
+  ma_server_ip: "172.30.32.1"  # Supervisor IP, adjust if needed
+  ma_server_port: 3483
+  player_name: "WLED Sync Player"
+  wled_multicast_ip: "239.0.0.1"
+  wled_port: 11988
+  ma_entity_id: "media_player.wled_sync_player"  # Entity ID in HA from MA
+  chunk_size: 1024  # Samples per chunk (mono)
+  fft_bins: 16  # GEQ channels
+schema:
+  ma_server_ip: str
+  ma_server_port: int
+  player_name: str
+  wled_multicast_ip: str
+  wled_port: int
+  ma_entity_id: str
+  chunk_size: int
+  fft_bins: int
